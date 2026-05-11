@@ -12,6 +12,7 @@ import {
   quoteSell,
   TOTAL_SUPPLY,
 } from "@/lib/curve";
+import { isDeploymentConfigured } from "@/lib/deployment";
 
 type Mode = "buy" | "sell";
 
@@ -53,7 +54,11 @@ export function TradePanel({ currentSold = 0 }: { currentSold?: number }) {
       <div className="space-y-4 p-4">
         <div className="flex items-center gap-2 rounded-md border border-amber-300/20 bg-amber-300/8 px-3 py-2 text-xs text-amber-100">
           <Info className="h-4 w-4 shrink-0" />
-          <span>Trading is disabled until deployment. Quotes use the finalized curve constants.</span>
+          <span>
+            {isDeploymentConfigured
+              ? "Mainnet contracts are deployed. Wallet execution is not connected in this interface yet."
+              : "Trading is disabled until deployment. Quotes use the finalized curve constants."}
+          </span>
         </div>
 
         {mode === "buy" ? (
@@ -107,7 +112,7 @@ export function TradePanel({ currentSold = 0 }: { currentSold?: number }) {
           className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-white/10 px-4 text-sm font-semibold text-slate-300"
         >
           <ShieldCheck className="h-4 w-4" />
-          Deployment pending
+          {isDeploymentConfigured ? "Mainnet deployed" : "Deployment pending"}
         </button>
 
         <div className="rounded-md border border-white/10 bg-white/[0.025] p-3 text-xs leading-5 text-slate-400">

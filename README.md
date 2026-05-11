@@ -7,7 +7,7 @@ Routes:
 - `/`: current-stage curve visualization, mechanism summary, quote panel, and contract addresses.
 - `/whitepaper`: standalone whitepaper page.
 
-Until contracts are deployed, trade controls intentionally stay disabled and addresses remain `TBD`.
+Contracts are deployed on Ethereum mainnet. Trade controls intentionally stay disabled until wallet execution is wired into the interface.
 
 ## Local Development
 
@@ -18,7 +18,7 @@ npm run dev -- --hostname 0.0.0.0 --port 3001
 
 Open [http://localhost:3001](http://localhost:3001).
 
-For local address testing, copy `.env.example` to `.env.local` and replace the `TBD` values. `.env.local` is ignored by Git.
+For local address testing, copy `.env.example` to `.env.local`. `.env.local` is ignored by Git.
 
 ```bash
 cp .env.example .env.local
@@ -29,10 +29,10 @@ cp .env.example .env.local
 The site reads deployed contract addresses from public Next.js environment variables:
 
 ```bash
-NEXT_PUBLIC_SC_TOKEN=
-NEXT_PUBLIC_SC_HOOK=
-NEXT_PUBLIC_SC_ROUTER=
-NEXT_PUBLIC_SC_LENS=
+NEXT_PUBLIC_SC_TOKEN=0x97784d7079A2BbbaCB4e7382b2001111AEDBD0cB
+NEXT_PUBLIC_SC_HOOK=0x8463057b7D088B50D3e8F2c4a14A8145166de088
+NEXT_PUBLIC_SC_ROUTER=0xf4671C1581Ba6cD73fDe077F3E13413Cf8508ebA
+NEXT_PUBLIC_SC_LENS=0x403401B6a9353858a67FD7debBfF861BEdfEd89C
 NEXT_PUBLIC_POOL_MANAGER=0x000000000004444c5dc75cB358380D2e3dE08A90
 ```
 
